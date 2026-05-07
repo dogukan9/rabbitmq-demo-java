@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: rabbitmq
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: admin
+    password: admin123
+    listener:
+      simple:
+        acknowledge-mode: manual   #  otomatik değil, manuel ACK
+        retry:
+          enabled: true
+          max-attempts: 3          # 3 kez dene
+          initial-interval: 2000  # 2 saniye bekle
+
+logging:
+  level:
+    root: INFO
+    com.rabbitmq: INFO
